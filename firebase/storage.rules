@@ -1,0 +1,15 @@
+rules_version = '2';
+
+// Checkpoints and versioned assets are written by backend services only.
+// Public read is limited to published asset manifests.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+    match /assets/{version}/{file=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

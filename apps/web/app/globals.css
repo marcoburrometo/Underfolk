@@ -1,0 +1,224 @@
+:root {
+  --bg: #15110d;
+  --panel: #221b14;
+  --panel-border: #3a2e22;
+  --text: #ece4d8;
+  --muted: #a89a86;
+  --accent: #c9a227;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.hero p.tagline {
+  color: var(--muted);
+  font-size: 1.15rem;
+  margin-top: 0;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #1c1710;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+}
+
+.button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button.secondary {
+  background: var(--panel-border);
+  color: var(--text);
+}
+
+.terrarium-page {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.terrarium-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--panel-border);
+  flex-wrap: wrap;
+}
+
+.terrarium-header h1 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.badge {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #4a3322;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.terrarium-main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.terrarium-canvas {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.terrarium-sidebar {
+  width: 290px;
+  background: var(--panel);
+  border-left: 1px solid var(--panel-border);
+  padding: 0.9rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .terrarium-main {
+    flex-direction: column;
+  }
+  .terrarium-sidebar {
+    width: 100%;
+    max-height: 40dvh;
+    border-left: none;
+    border-top: 1px solid var(--panel-border);
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem 0.8rem;
+  font-size: 0.86rem;
+}
+
+.stats-grid dt {
+  color: var(--muted);
+}
+
+.stats-grid dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.resource-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.resource-palette button {
+  background: var(--panel-border);
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.resource-palette button.selected {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.event-feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.event-feed li {
+  color: var(--muted);
+}
+
+.event-feed li strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.notice {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.notice.warn {
+  color: #e0a84a;
+}
+
+h3.section {
+  margin: 0;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}

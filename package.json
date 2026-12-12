@@ -1,0 +1,24 @@
+{
+  "name": "underfolk",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Living public ant colonies. Found a colony, watch it grow together.",
+  "scripts": {
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "eslint .",
+    "test": "pnpm -r --if-present test",
+    "build": "pnpm -r --if-present build",
+    "dev:web": "pnpm --filter @underfolk/web dev",
+    "dev:sim": "pnpm --filter @underfolk/simulation dev"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.19.0"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22"
+  }
+}

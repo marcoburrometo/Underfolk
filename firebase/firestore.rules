@@ -1,0 +1,51 @@
+rules_version = '2';
+
+// Deny by default. Anonymous reads are limited to public data; every
+// critical write (commands, orders, leases, checkpoints, limits) goes
+// through the backend with the Admin SDK, which bypasses these rules —
+// hence nothing here may be the only line of defense for it.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Public colony data: anyone may observe.
+    match /colonies/{colonyId} {
+      allow read: if true;
+      allow write: if false;
+
+      match /events/{eventId} {
+        allow read: if true;
+        allow write: if false;
+      }
+
+      match /resources/{resourceId} {
+        allow read: if true;
+        allow write: if false;
+      }
+
+      // Commands are written exclusively by the backend gateway after
+      // validating auth, cooldowns and world budgets.
+      match /commands/{commandId} {
+        allow read, write: if false;
+      }
+    }
+
+    match /publicProfiles/{uid} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Private user data: owner only. Payment references never go here
+    // beyond opaque ids.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /narratives/{narrativeId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}
